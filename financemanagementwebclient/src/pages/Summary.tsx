@@ -13,17 +13,18 @@ const years: number[] = [2023,2024,2025,2026,2027];
 function Summary(props: ISummaryProps) {
     const [selectedValue, setSelectedValue] = useState<TabValue>(years[0]);
 
-    const onTabSelect = (event: SelectTabEvent, data: SelectTabData) => {
+    const onTabSelect = (_: SelectTabEvent, data: SelectTabData) => {
         setSelectedValue(data.value);
     };
 
-    return <div className="content">
-        <TabList selectedValue={selectedValue} onTabSelect={onTabSelect} vertical>
+    return <div>
+        <TabList className={"vertical-tab"} selectedValue={selectedValue} onTabSelect={onTabSelect} vertical>
             {years.map(year => <Tab id={`${year}`} value={year}>{year}</Tab>)}
         </TabList>
         <MonthlySummaryGrid
             source={props.datasource}
             year={YearValue(selectedValue)}
+            className={"vertical-tab-content content"}
         />
     </div>;
 }

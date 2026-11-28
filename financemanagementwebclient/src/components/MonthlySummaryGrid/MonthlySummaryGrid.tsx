@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import './MonthlySummaryGrid.css'
 import type { MonthSummaryDTO } from '../../models/month-summary-dto';
 import { type DataSource, DataSourceService }  from '../../services/data-source-service'
 import { Button, createTableColumn, Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow, Toolbar, ToolbarButton, useTableFeatures, useTableSort, type TableColumnDefinition, type TableColumnId } from '@fluentui/react-components';
@@ -7,7 +8,8 @@ import type { IMonthSummaryFilter } from '../../models/types';
 export interface IMonthlySummaryGridProps {
     source: DataSource,
     year?: number,
-    month?: number
+    month?: number,
+    className: string
 }
 
 const allColumns: TableColumnDefinition<MonthSummaryDTO>[] = [
@@ -132,7 +134,7 @@ function MonthlySummaryGrid(props: IMonthlySummaryGridProps) {
     }
 
     return (
-        <>
+        <div className={props.className}>
             <Toolbar>
                 <ToolbarButton aria-label="Refresh" onClick={triggerDataFetch}>Refresh</ToolbarButton>
             </Toolbar>
@@ -169,7 +171,7 @@ function MonthlySummaryGrid(props: IMonthlySummaryGridProps) {
                     </TableBody>
                 </Table>
             }
-        </>
+        </div>
     );
 }
 

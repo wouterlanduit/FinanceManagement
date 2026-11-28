@@ -14,3 +14,22 @@ body {
 .content {
     margin: 0 10px;
 }
+
+.vertical-tab {
+    color: white;
+    float: left;
+    padding: 5px;
+    width: 10%;
+    background-color: black;
+    box-sizing: border-box;
+}
+
+.vertical-tab button {
+    height: 52px;
+    color: white;
+    padding: 0 10px;
+}
+
+.vertical-tab-content {
+    margin-left: 10%;
+}
